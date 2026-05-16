@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফলের রাজ্য — তাজা ফলের অনলাইন শপ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2d6a4f;
+    --green-light: #40916c;
+    --green-pale: #d8f3dc;
+    --yellow: #f4a100;
+    --yellow-light: #ffcc47;
+    --red: #e63946;
+    --cream: #fefae0;
+    --brown: #5c3d11;
+    --white: #ffffff;
+    --text-dark: #1b1b1b;
+    --text-mid: #4a4a4a;
+    --shadow: 0 8px 32px rgba(45,106,79,0.13);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* NAVBAR */
+  nav {
+    background: var(--green);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+  }
+
+  .logo {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 1.7rem;
+    color: var(--yellow-light);
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .logo span { color: #fff; }
+
+  .cart-btn {
+    background: var(--yellow);
+    color: var(--brown);
+    border: none;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+  .cart-btn:hover { background: var(--yellow-light); }
+  #cart-count {
+    background: var(--red);
+    color: #fff;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);
+    color: #fff;
+    padding: 70px 5% 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(244,161,0,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-emoji { font-size: 3.5rem; margin-bottom: 10px; animation: bounce 2s infinite; }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .hero h1 {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    color: var(--yellow-light);
+  }
+  .hero p {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.88);
+    max-width: 520px;
+    margin: 0 auto 28px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--brown);
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 30px;
+    padding: 8px 22px;
+    margin: 4px;
+  }
+
+  /* SECTION */
+  section { padding: 50px 5%; }
+  .section-title {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 1.7rem;
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 28px;
+    border-left: 5px solid var(--yellow);
+    padding-left: 14px;
+  }
+
+  /* PRODUCTS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .product-card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.22s, box-shadow 0.22s;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(45,106,79,0.18);
+  }
+
+  .product-img {
+    background: var(--green-pale);
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+  }
+
+  .badge-new {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 3px 10px;
+  }
+
+  .product-info { padding: 16px; }
+  .product-name {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .product-origin {
+    font-size: 0.85rem;
+    color: var(--green-light);
+    margin-bottom: 10px;
+  }
+  .product-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 14px;
+  }
+  .product-price span {
+    font-size: 0.85rem;
+    color: #aaa;
+    font-weight: 400;
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+
+  .qty-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .qty-btn {
+    background: var(--green-pale);
+    border: none;
+    border-radius: 8px;
+    width: 34px; height: 34px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--green);
+    font-weight: 700;
+    transition: background 0.15s;
+  }
+  .qty-btn:hover { background: #b7e4c7; }
+  .qty-num {
+    font-weight: 700;
+    font-size: 1rem;
+    min-width: 28px;
+    text-align: center;
+  }
+
+  .add-cart-btn {
+    width: 100%;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 11px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .add-cart-btn:hover { background: var(--green-light); }
+
+  /* CART SIDEBAR */
+  .cart-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+  }
+  .cart-overlay.open { display: block; }
+
+  .cart-sidebar {
+    position: fixed;
+    top: 0; right: -420px;
+    width: 400px;
+    max-width: 98vw;
+    height: 100%;
+    background: #fff;
+    z-index: 201;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+    transition: right 0.35s cubic-bezier(.4,0,.2,1);
+    display: flex;
+    flex-direction: column;
+  }
+  .cart-sidebar.open { right: 0; }
+
+  .cart-header {
+    background: var(--green);
+    color: #fff;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cart-header h2 {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 1.3rem;
+  }
+  .close-cart {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px;
+  }
+
+  .cart-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .cart-item-emoji { font-size: 2.2rem; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 700; font-size: 0.98rem; }
+  .cart-item-price { color: var(--green); font-size: 0.92rem; font-weight: 600; }
+  .cart-item-qty { font-size: 0.85rem; color: #888; }
+  .remove-item {
+    background: none;
+    border: none;
+    color: var(--red);
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+
+  .cart-empty {
+    text-align: center;
+    color: #aaa;
+    padding: 60px 20px;
+    font-size: 1.05rem;
+  }
+  .cart-empty .big { font-size: 3rem; }
+
+  .cart-footer {
+    padding: 18px;
+    border-top: 2px solid var(--green-pale);
+  }
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+  }
+  .checkout-btn {
+    width: 100%;
+    background: var(--yellow);
+    color: var(--brown);
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .checkout-btn:hover { background: var(--yellow-light); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: #fff;
+    border-radius: 22px;
+    width: 95%;
+    max-width: 560px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.22);
+    animation: popIn 0.3s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.88); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-header {
+    background: var(--green);
+    color: #fff;
+    padding: 22px 26px;
+    border-radius: 22px 22px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-header h2 {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 1.25rem;
+  }
+  .modal-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+
+  .modal-body { padding: 26px; }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: var(--text-dark);
+    font-size: 0.97rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.97rem;
+    color: var(--text-dark);
+    transition: border-color 0.2s;
+    outline: none;
+    background: #fafafa;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--green);
+    background: #fff;
+  }
+
+  /* PAYMENT OPTIONS */
+  .payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .payment-option {
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    background: #fafafa;
+  }
+  .payment-option:hover { border-color: var(--green-light); }
+  .payment-option.selected {
+    border-color: var(--green);
+    background: var(--green-pale);
+  }
+  .payment-option .pay-icon { font-size: 1.8rem; margin-bottom: 6px; }
+  .payment-option .pay-name {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+  }
+  .payment-option .pay-desc {
+    font-size: 0.78rem;
+    color: #888;
+    margin-top: 3px;
+  }
+
+  /* Online payment sub-panel */
+  .online-pay-panel {
+    display: none;
+    background: #f8f8f8;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+    border: 1px solid #e0e0e0;
+  }
+  .online-pay-panel.visible { display: block; }
+
+  .pay-method-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .pay-tab {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s;
+  }
+  .pay-tab:hover { border-color: var(--green-light); }
+  .pay-tab.active {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+
+  .pay-field-group { display: none; }
+  .pay-field-group.active { display: block; }
+
+  /* ORDER SUMMARY */
+  .order-summary {
+    background: var(--green-pale);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  .order-summary h3 {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 1rem;
+    color: var(--green);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.93rem;
+    margin-bottom: 6px;
+    color: var(--text-mid);
+  }
+  .summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--green);
+    border-top: 1px dashed #aaa;
+    padding-top: 10px;
+    margin-top: 8px;
+  }
+
+  .place-order-btn {
+    width: 100%;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .place-order-btn:hover { background: var(--green-light); }
+
+  /* SUCCESS */
+  .success-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 400;
+    align-items: center;
+    justify-content: center;
+  }
+  .success-modal.open { display: flex; }
+  .success-box {
+    background: #fff;
+    border-radius: 22px;
+    padding: 50px 36px;
+    text-align: center;
+    max-width: 380px;
+    width: 93%;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+    animation: popIn 0.35s ease;
+  }
+  .success-box .tick { font-size: 4rem; margin-bottom: 14px; animation: bounce 1s infinite; }
+  .success-box h2 {
+    font-family: 'Noto Serif Bengali', serif;
+    color: var(--green);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+  .success-box p { color: var(--text-mid); margin-bottom: 24px; font-size: 0.98rem; }
+  .success-box button {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 36px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* FEATURES STRIP */
+  .features {
+    background: var(--green);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+  }
+  .feature-item {
+    color: #fff;
+    text-align: center;
+    padding: 28px 36px;
+    flex: 1;
+    min-width: 180px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .feature-item:last-child { border-right: none; }
+  .feature-item .fi { font-size: 2rem; margin-bottom: 8px; }
+  .feature-item p { font-size: 0.92rem; font-weight: 600; opacity: 0.9; }
+
+  /* FOOTER */
+  footer {
+    background: #1b1b1b;
+    color: #ccc;
+    text-align: center;
+    padding: 28px;
+    font-size: 0.9rem;
+  }
+  footer strong { color: var(--yellow-light); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.8rem; }
+    .cart-sidebar { width: 100%; }
+    .products-grid { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; }
+    .payment-options { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">🌿 ফলের <span>রাজ্য</span></div>
+  <button class="cart-btn" onclick="openCart()">
+    🛒 কার্ট <span id="cart-count">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-emoji">🍋</div>
+  <h1>সরাসরি বাগান থেকে<br>আপনার দরজায়</h1>
+  <p>দেশের সেরা ফল — তাজা, মিষ্টি এবং নিরাপদ। অর্ডার করুন, পৌঁছে যাবে ২৪ ঘন্টার মধ্যে।</p>
+  <span class="hero-badge">✅ ক্যাশ অন ডেলিভারি</span>
+  <span class="hero-badge">💳 অনলাইন পেমেন্ট</span>
+  <span class="hero-badge">🚚 দ্রুত ডেলিভারি</span>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="feature-item"><div class="fi">🌿</div><p>১০০% তাজা ফল</p></div>
+  <div class="feature-item"><div class="fi">🚚</div><p>দ্রুত হোম ডেলিভারি</p></div>
+  <div class="feature-item"><div class="fi">💰</div><p>সেরা দামে পণ্য</p></div>
+  <div class="feature-item"><div class="fi">🔒</div><p>নিরাপদ পেমেন্ট</p></div>
+</div>
+
+<!-- PRODUCTS -->
+<section>
+  <div class="section-title">🍎 আমাদের পণ্যসমূহ</div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- CART OVERLAY & SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h2>🛒 আপনার কার্ট</h2>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-container"></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      <span>মোট:</span>
+      <span id="cart-total-price">৳০</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">চেকআউট করুন →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📦 অর্ডার করুন</h2>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- ORDER SUMMARY -->
+      <div class="order-summary">
+        <h3>অর্ডার সারসংক্ষেপ</h3>
+        <div id="modal-summary-items"></div>
+        <div class="summary-total">
+          <span>সর্বমোট</span>
+          <span id="modal-total">৳০</span>
+        </div>
+      </div>
+
+      <!-- DELIVERY INFO -->
+      <div class="form-group">
+        <label>আপনার নাম *</label>
+        <input type="text" id="cust-name" placeholder="পূর্ণ নাম লিখুন">
+      </div>
+      <div class="form-group">
+        <label>ফোন নম্বর *</label>
+        <input type="tel" id="cust-phone" placeholder="01XXXXXXXXX">
+      </div>
+      <div class="form-group">
+        <label>বিভাগ *</label>
+        <select id="cust-division">
+          <option value="">-- বিভাগ নির্বাচন করুন --</option>
+          <option>ঢাকা</option><option>চট্টগ্রাম</option><option>রাজশাহী</option>
+          <option>খুলনা</option><option>বরিশাল</option><option>সিলেট</option>
+          <option>রংপুর</option><option>ময়মনসিংহ</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>পূর্ণ ঠিকানা *</label>
+        <textarea id="cust-address" rows="3" placeholder="বাড়ি/ফ্ল্যাট নম্বর, রাস্তা, এলাকা, জেলা..."></textarea>
+      </div>
+
+      <!-- PAYMENT METHOD -->
+      <div class="form-group">
+        <label>পেমেন্ট পদ্ধতি *</label>
+        <div class="payment-options">
+          <div class="payment-option" id="opt-cod" onclick="selectPayment('cod')">
+            <div class="pay-icon">💵</div>
+            <div class="pay-name">ক্যাশ অন ডেলিভারি</div>
+            <div class="pay-desc">পণ্য পাওয়ার পর দিন</div>
+          </div>
+          <div class="payment-option" id="opt-online" onclick="selectPayment('online')">
+            <div class="pay-icon">💳</div>
+            <div class="pay-name">অনলাইন পেমেন্ট</div>
+            <div class="pay-desc">bKash, Nagad, Card</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ONLINE PAYMENT PANEL -->
+      <div class="online-pay-panel" id="online-pay-panel">
+        <div class="pay-method-tabs">
+          <button class="pay-tab active" onclick="selectPayTab('bkash',this)">bKash</button>
+          <button class="pay-tab" onclick="selectPayTab('nagad',this)">Nagad</button>
+          <button class="pay-tab" onclick="selectPayTab('card',this)">কার্ড</button>
+        </div>
+
+        <!-- bKash -->
+        <div class="pay-field-group active" id="pf-bkash">
+          <div style="background:#e2136e;color:#fff;border-radius:10px;padding:12px 16px;margin-bottom:12px;font-size:0.92rem;">
+            <strong>bKash নম্বর:</strong> 01XXXXXXXXX<br>
+            <small>Send Money করে Transaction ID দিন</small>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label>Transaction ID</label>
+            <input type="text" id="bkash-txn" placeholder="যেমন: 8N6A2XR3K1">
+          </div>
+        </div>
+
+        <!-- Nagad -->
+        <div class="pay-field-group" id="pf-nagad">
+          <div style="background:#f7941d;color:#fff;border-radius:10px;padding:12px 16px;margin-bottom:12px;font-size:0.92rem;">
+            <strong>Nagad নম্বর:</strong> 01XXXXXXXXX<br>
+            <small>Send Money করে Transaction ID দিন</small>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label>Transaction ID</label>
+            <input type="text" id="nagad-txn" placeholder="যেমন: NGD1234567">
+          </div>
+        </div>
+
+        <!-- Card -->
+        <div class="pay-field-group" id="pf-card">
+          <div class="form-group">
+            <label>কার্ড নম্বর</label>
+            <input type="text" id="card-num" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-group" style="margin:0">
+              <label>মেয়াদ</label>
+              <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>CVV</label>
+              <input type="text" id="card-cvv" placeholder="123" maxlength="3">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="place-order-btn" onclick="placeOrder()">✅ অর্ডার নিশ্চিত করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="success-modal" id="success-modal">
+  <div class="success-box">
+    <div class="tick">✅</div>
+    <h2>অর্ডার সফল হয়েছে!</h2>
+    <p id="success-msg">আপনার অর্ডার গ্রহণ করা হয়েছে। শীঘ্রই আমরা আপনার সাথে যোগাযোগ করব।</p>
+    <button onclick="closeSuccess()">ঠিক আছে</button>
+  </div>
+</div>
+
+<footer>
+  <p>© ২০২৬ <strong>ফলের রাজ্য</strong> — সকল অধিকার সংরক্ষিত</p>
+  <p style="margin-top:6px;font-size:0.82rem;">📞 হটলাইন: 01608987116 | 💬 WhatsApp: 01608987116</p>
+</footer>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a id="wa-float" href="https://wa.me/8801608987116" target="_blank" title="WhatsApp-এ অর্ডার করুন">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M23.472 8.516A10.91 10.91 0 0 0 16.017 5C10.478 5 5.986 9.492 5.984 15.034a10.03 10.03 0 0 0 1.342 5.02L5.9 27l7.09-1.86a10.01 10.01 0 0 0 4.79 1.22h.004c5.537 0 10.03-4.493 10.032-10.036a9.97 9.97 0 0 0-2.344-6.808zm-7.455 15.432h-.003a8.33 8.33 0 0 1-4.243-1.162l-.304-.18-3.152.827.84-3.072-.198-.315a8.32 8.32 0 0 1-1.276-4.452c.002-4.6 3.746-8.342 8.35-8.342a8.3 8.3 0 0 1 5.9 2.445 8.3 8.3 0 0 1 2.44 5.903c-.002 4.601-3.745 8.348-8.354 8.348zm4.58-6.249c-.25-.126-1.484-.733-1.714-.816-.23-.083-.397-.125-.564.126-.167.25-.647.816-.793.984-.146.167-.293.188-.543.063-.25-.125-1.056-.39-2.012-1.24-.744-.663-1.246-1.48-1.392-1.73-.146-.25-.016-.385.11-.51.113-.112.25-.293.376-.439.126-.146.167-.25.25-.417.084-.167.042-.313-.02-.438-.063-.126-.564-1.36-.773-1.862-.203-.49-.41-.423-.563-.43l-.48-.009a.92.92 0 0 0-.667.313c-.23.25-.876.856-.876 2.088s.897 2.422 1.022 2.589c.125.167 1.765 2.695 4.277 3.779.598.258 1.064.412 1.428.527.6.19 1.146.163 1.577.099.481-.072 1.484-.607 1.693-1.193.209-.585.209-1.087.146-1.192-.062-.105-.229-.167-.48-.293z" fill="#fff"/></svg>
+  <span>WhatsApp অর্ডার</span>
+</a>
+
+<style>
+#wa-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #25D366;
+  color: #fff;
+  border-radius: 50px;
+  padding: 13px 20px 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 0.97rem;
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+  z-index: 500;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: waPulse 2.5s infinite;
+}
+#wa-float:hover {
+  transform: scale(1.07);
+  box-shadow: 0 10px 32px rgba(37,211,102,0.55);
+}
+@keyframes waPulse {
+  0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+  50% { box-shadow: 0 6px 36px rgba(37,211,102,0.75); }
+}
+</style>
+
+<script>
+  // ─── PRODUCTS DATA ───────────────────────────────────────
+  const products = [
+    { id:1, name:"হিমসাগর আম", origin:"রাজশাহী, বাংলাদেশ", emoji:"🥭", price:280, oldPrice:350, unit:"কেজি", badge:"নতুন" },
+    { id:2, name:"ল্যাংড়া আম", origin:"চাঁপাইনবাবগঞ্জ", emoji:"🥭", price:320, oldPrice:400, unit:"কেজি" },
+    { id:3, name:"বোম্বাই লিচু", origin:"দিনাজপুর, বাংলাদেশ", emoji:"🍒", price:200, oldPrice:250, unit:"কেজি", badge:"সেরা বিক্রেতা" },
+    { id:4, name:"মাদ্রাজি লিচু", origin:"রাজশাহী, বাংলাদেশ", emoji:"🍒", price:180, oldPrice:220, unit:"কেজি" },
+    { id:5, name:"কাঁঠাল", origin:"গাজীপুর, বাংলাদেশ", emoji:"🍈", price:150, oldPrice:200, unit:"পিস" },
+    { id:6, name:"পেয়ারা", origin:"বরিশাল, বাংলাদেশ", emoji:"🍐", price:80, oldPrice:100, unit:"কেজি" },
+    { id:7, name:"কলা (সাগর)", origin:"নরসিংদী, বাংলাদেশ", emoji:"🍌", price:60, oldPrice:80, unit:"হালি" },
+    { id:8, name:"তরমুজ", origin:"যশোর, বাংলাদেশ", emoji:"🍉", price:120, oldPrice:150, unit:"কেজি" },
+    { id:9, name:"ড্রাগন ফ্রুট", origin:"বান্দরবান, বাংলাদেশ", emoji:"🟣", price:350, oldPrice:420, unit:"কেজি", badge:"প্রিমিয়াম" },
+    { id:10, name:"পেঁপে", origin:"টাঙ্গাইল, বাংলাদেশ", emoji:"🍊", price:50, oldPrice:70, unit:"কেজি" },
+    { id:11, name:"আনারস", origin:"সিলেট, বাংলাদেশ", emoji:"🍍", price:90, oldPrice:110, unit:"পিস" },
+    { id:12, name:"আমলকি", origin:"চট্টগ্রাম, বাংলাদেশ", emoji:"🫐", price:160, oldPrice:200, unit:"কেজি" },
+  ];
+
+  let cart = {};
+  let quantities = {};
+  let selectedPayment = '';
+  let activePayTab = 'bkash';
+
+  // ─── RENDER PRODUCTS ─────────────────────────────────────
+  function renderProducts() {
+    const grid = document.getElementById('products-grid');
+    grid.innerHTML = products.map(p => `
+      <div class="product-card">
+        <div class="product-img">
+          <span>${p.emoji}</span>
+          ${p.badge ? `<div class="badge-new">${p.badge}</div>` : ''}
+        </div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-origin">📍 ${p.origin}</div>
+          <div class="product-price">৳${p.price} <span>৳${p.oldPrice}</span> / ${p.unit}</div>
+          <div class="qty-row">
+            <button class="qty-btn" onclick="changeQty(${p.id},-1)">−</button>
+            <span class="qty-num" id="qty-${p.id}">1</span>
+            <button class="qty-btn" onclick="changeQty(${p.id},1)">+</button>
+          </div>
+          <button class="add-cart-btn" onclick="addToCart(${p.id})">🛒 কার্টে যোগ করুন</button>
+        </div>
+      </div>
+    `).join('');
+    products.forEach(p => quantities[p.id] = 1);
+  }
+
+  function changeQty(id, delta) {
+    quantities[id] = Math.max(1, (quantities[id] || 1) + delta);
+    document.getElementById(`qty-${id}`).textContent = quantities[id];
+  }
+
+  function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    const qty = quantities[id] || 1;
+    if (cart[id]) {
+      cart[id].qty += qty;
+    } else {
+      cart[id] = { ...p, qty };
+    }
+    updateCartUI();
+    openCart();
+    showToast(`${p.name} কার্টে যোগ হয়েছে!`);
+  }
+
+  function removeFromCart(id) {
+    delete cart[id];
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const items = Object.values(cart);
+    const count = items.reduce((s, i) => s + i.qty, 0);
+    const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+
+    document.getElementById('cart-count').textContent = count;
+
+    const container = document.getElementById('cart-items-container');
+    const footer = document.getElementById('cart-footer');
+
+    if (items.length === 0) {
+      container.innerHTML = `<div class="cart-empty"><div class="big">🛒</div><p>কার্ট খালি আছে</p></div>`;
+      footer.style.display = 'none';
+    } else {
+      container.innerHTML = items.map(i => `
+        <div class="cart-item">
+          <span class="cart-item-emoji">${i.emoji}</span>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${i.name}</div>
+            <div class="cart-item-qty">${i.qty} ${i.unit} × ৳${i.price}</div>
+            <div class="cart-item-price">৳${(i.price * i.qty).toLocaleString('bn-BD')}</div>
+          </div>
+          <button class="remove-item" onclick="removeFromCart(${i.id})">🗑</button>
+        </div>
+      `).join('');
+      document.getElementById('cart-total-price').textContent = `৳${total.toLocaleString('bn-BD')}`;
+      footer.style.display = 'block';
+    }
+  }
+
+  function openCart() {
+    document.getElementById('cart-overlay').classList.add('open');
+    document.getElementById('cart-sidebar').classList.add('open');
+  }
+  function closeCart() {
+    document.getElementById('cart-overlay').classList.remove('open');
+    document.getElementById('cart-sidebar').classList.remove('open');
+  }
+
+  // ─── CHECKOUT ────────────────────────────────────────────
+  function openCheckout() {
+    closeCart();
+    updateModalSummary();
+    document.getElementById('checkout-modal').classList.add('open');
+  }
+  function closeCheckout() {
+    document.getElementById('checkout-modal').classList.remove('open');
+  }
+
+  function updateModalSummary() {
+    const items = Object.values(cart);
+    const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById('modal-summary-items').innerHTML =
+      items.map(i => `<div class="summary-row"><span>${i.emoji} ${i.name} ×${i.qty}</span><span>৳${i.price * i.qty}</span></div>`).join('');
+    document.getElementById('modal-total').textContent = `৳${total.toLocaleString('bn-BD')}`;
+  }
+
+  function selectPayment(type) {
+    selectedPayment = type;
+    document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected'));
+    document.getElementById(`opt-${type}`).classList.add('selected');
+    document.getElementById('online-pay-panel').classList.toggle('visible', type === 'online');
+  }
+
+  function selectPayTab(tab, el) {
+    activePayTab = tab;
+    document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.pay-field-group').forEach(f => f.classList.remove('active'));
+    document.getElementById(`pf-${tab}`).classList.add('active');
+  }
+
+  function formatCard(el) {
+    let v = el.value.replace(/\D/g, '').slice(0,16);
+    el.value = v.match(/.{1,4}/g)?.join(' ') || v;
+  }
+
+  function placeOrder() {
+    const name = document.getElementById('cust-name').value.trim();
+    const phone = document.getElementById('cust-phone').value.trim();
+    const division = document.getElementById('cust-division').value;
+    const address = document.getElementById('cust-address').value.trim();
+
+    if (!name || !phone || !division || !address) {
+      alert('অনুগ্রহ করে সকল তথ্য পূরণ করুন।'); return;
+    }
+    if (!selectedPayment) {
+      alert('পেমেন্ট পদ্ধতি নির্বাচন করুন।'); return;
+    }
+    if (selectedPayment === 'online') {
+      if (activePayTab === 'bkash' && !document.getElementById('bkash-txn').value.trim()) {
+        alert('bKash Transaction ID দিন।'); return;
+      }
+      if (activePayTab === 'nagad' && !document.getElementById('nagad-txn').value.trim()) {
+        alert('Nagad Transaction ID দিন।'); return;
+      }
+      if (activePayTab === 'card') {
+        if (!document.getElementById('card-num').value.trim() ||
+            !document.getElementById('card-exp').value.trim() ||
+            !document.getElementById('card-cvv').value.trim()) {
+          alert('কার্ডের তথ্য সম্পূর্ণ করুন।'); return;
+        }
+      }
+    }
+
+    const items = Object.values(cart);
+    const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+    const orderNum = 'FR' + Date.now().toString().slice(-6);
+    const payLabel = selectedPayment === 'cod' ? 'ক্যাশ অন ডেলিভারি' :
+      (activePayTab === 'bkash' ? 'bKash' : activePayTab === 'nagad' ? 'Nagad' : 'কার্ড');
+
+    // Build WhatsApp message
+    let txnInfo = '';
+    if (selectedPayment === 'online') {
+      if (activePayTab === 'bkash') txnInfo = `\nbKash TXN: ${document.getElementById('bkash-txn').value.trim()}`;
+      else if (activePayTab === 'nagad') txnInfo = `\nNagad TXN: ${document.getElementById('nagad-txn').value.trim()}`;
+      else txnInfo = `\nকার্ড নম্বর: **** **** **** ${document.getElementById('card-num').value.slice(-4)}`;
+    }
+
+    const productLines = items.map(i => `  • ${i.emoji} ${i.name} × ${i.qty} ${i.unit} = ৳${i.price * i.qty}`).join('\n');
+
+    const waMsg =
+`🛒 *নতুন অর্ডার! ফলের রাজ্য*
+━━━━━━━━━━━━━━━
+🔖 অর্ডার নম্বর: *${orderNum}*
+
+👤 নাম: ${name}
+📞 ফোন: ${phone}
+📍 বিভাগ: ${division}
+🏠 ঠিকানা: ${address}
+
+🍎 *পণ্য তালিকা:*
+${productLines}
+
+💰 মোট: *৳${total}*
+💳 পেমেন্ট: ${payLabel}${txnInfo}
+━━━━━━━━━━━━━━━
+দয়া করে দ্রুত কনফার্ম করুন ✅`;
+
+    const waURL = `https://wa.me/8801608987116?text=${encodeURIComponent(waMsg)}`;
+
+    document.getElementById('success-msg').innerHTML =
+      `<strong>অর্ডার নম্বর: ${orderNum}</strong><br>
+       মোট: ৳${total.toLocaleString('bn-BD')} | পেমেন্ট: ${payLabel}<br>
+       ডেলিভারি: ${division} — ২৪-৪৮ ঘণ্টার মধ্যে পৌঁছাবে।`;
+
+    cart = {};
+    updateCartUI();
+    closeCheckout();
+    document.getElementById('success-modal').classList.add('open');
+
+    // Open WhatsApp after short delay
+    setTimeout(() => { window.open(waURL, '_blank'); }, 800);
+  }
+
+  function closeSuccess() {
+    document.getElementById('success-modal').classList.remove('open');
+  }
+
+  // ─── TOAST ───────────────────────────────────────────────
+  function showToast(msg) {
+    const t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed', bottom:'28px', left:'50%', transform:'translateX(-50%)',
+      background:'#2d6a4f', color:'#fff', padding:'12px 26px', borderRadius:'30px',
+      fontFamily:'Hind Siliguri', fontWeight:'600', fontSize:'0.97rem',
+      zIndex:'999', boxShadow:'0 6px 24px rgba(0,0,0,0.18)',
+      animation:'fadeInUp 0.3s ease'
+    });
+    const style = document.createElement('style');
+    style.textContent = '@keyframes fadeInUp{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}';
+    document.head.appendChild(style);
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2800);
+  }
+
+  // ─── INIT ─────────────────────────────────────────────────
+  renderProducts();
+  updateCartUI();
+</script>
+</body>
+</html>
